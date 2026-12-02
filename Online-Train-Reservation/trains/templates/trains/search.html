@@ -4,7 +4,9 @@
 
 {% block content %}
 <section class="search-section">
+
     <h1>Find Your Train</h1>
+
     <p>Enter your journey details to find available trains.</p>
 
     <form class="search-form" method="get">
@@ -52,7 +54,6 @@
 
     </form>
 
-
     {% if schedules %}
 
         <section class="results-section">
@@ -79,48 +80,122 @@
 
                     </div>
 
-
                     <div class="journey-details">
 
                         <div class="station">
 
                             <h4>{{ schedule.source.code }}</h4>
 
-                            <p>
-                                {{ schedule.source.name }}
-                            </p>
+                            <p>{{ schedule.source.name }}</p>
 
-                            <strong>
-                                {{ schedule.departure_time }}
-                            </strong>
+                            <strong>{{ schedule.departure_time }}</strong>
 
-                            <small>
-                                {{ schedule.departure_date }}
-                            </small>
+                            <small>{{ schedule.departure_date }}</small>
 
                         </div>
 
-
-                        <div class="journey-arrow">
-                            →
-                        </div>
-
+                        <div class="journey-arrow">→</div>
 
                         <div class="station">
 
                             <h4>{{ schedule.destination.code }}</h4>
 
-                            <p>
-                                {{ schedule.destination.name }}
-                            </p>
+                            <p>{{ schedule.destination.name }}</p>
 
-                            <strong>
-                                {{ schedule.arrival_time }}
-                            </strong>
+                            <strong>{{ schedule.arrival_time }}</strong>
 
-                            <small>
-                                {{ schedule.arrival_date }}
-                            </small>
+                            <small>{{ schedule.arrival_date }}</small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="class-availability-section">
+
+                        <h4>Choose Your Travel Class</h4>
+
+                        <div class="class-availability-grid">
+
+                            {% for option in schedule.class_options %}
+
+                                <article class="class-availability-card">
+
+                                    <div class="class-availability-card__header">
+                                        <span>
+                                            {{ option.coach_class.code }}
+                                        </span>
+
+                                        <h5>
+                                            {{ option.coach_class.name }}
+                                        </h5>
+                                    </div>
+
+                                    <p>
+                                        Fare: ₹{{ option.base_fare }}
+                                    </p>
+
+                                    <div class="availability-counts">
+
+                                        <div>
+                                            <span>Available</span>
+                                            <strong>
+                                                {{ option.confirmed_available }}
+                                            </strong>
+                                        </div>
+
+                                        <div>
+                                            <span>RAC</span>
+                                            <strong>
+                                                {{ option.rac_available }}
+                                            </strong>
+                                        </div>
+
+                                        <div>
+                                            <span>Waiting List</span>
+                                            <strong>
+                                                {{ option.waiting_list_available }}
+                                            </strong>
+                                        </div>
+
+                                    </div>
+
+                                    {% if option.booking_open %}
+
+                                        {% if option.confirmed_available > 0 or option.rac_available > 0 or option.waiting_list_available > 0 %}
+
+                                            <a
+                                                class="class-book-button"
+                                                href="{% url 'class_selection' schedule.id option.coach_class.id %}"
+                                            >
+                                                Continue with {{ option.coach_class.code }}
+                                            </a>
+
+                                        {% else %}
+
+                                            <span class="class-unavailable">
+                                                Fully Booked
+                                            </span>
+
+                                        {% endif %}
+
+                                    {% else %}
+
+                                        <span class="class-unavailable">
+                                            Booking Closed
+                                        </span>
+
+                                    {% endif %}
+
+                                </article>
+
+                            {% empty %}
+
+                                <p>
+                                    No class availability has been configured
+                                    for this train schedule yet.
+                                </p>
+
+                            {% endfor %}
 
                         </div>
 
@@ -128,7 +203,7 @@
 
                     <div class="train-actions">
                         <a href="{% url 'train_details' schedule.id %}">
-                            View Details
+                            View Journey Details
                         </a>
                     </div>
 
@@ -137,7 +212,6 @@
             {% endfor %}
 
         </section>
-
 
     {% elif request.GET.from_station %}
 

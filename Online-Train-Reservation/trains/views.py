@@ -14,6 +14,66 @@ from .models import (
 )
 
 
+def get_class_availability_summary(schedule):
+    availability_records = (
+        ScheduleClassAvailability.objects
+        .filter(schedule=schedule)
+        .select_related("coach_class")
+        .order_by("coach_class__name")
+    )
+
+    class_options = []
+
+    for availability in availability_records:
+        coach_class = availability.coach_class
+
+        total_berths = Berth.objects.filter(
+            coach__train=schedule.train,
+            coach__coach_class=coach_class
+        ).count()
+
+        confirmed_bookings = Reservation.objects.filter(
+            schedule=schedule,
+            coach_class=coach_class,
+            status="CNF"
+        ).count()
+
+        rac_bookings = Reservation.objects.filter(
+            schedule=schedule,
+            coach_class=coach_class,
+            status="RAC"
+        ).count()
+
+        waiting_list_bookings = Reservation.objects.filter(
+            schedule=schedule,
+            coach_class=coach_class,
+            status="WL"
+        ).count()
+
+        class_options.append(
+            {
+                "coach_class": coach_class,
+                "base_fare": availability.base_fare,
+                "booking_open": availability.booking_open,
+                "confirmed_available": max(
+                    total_berths - confirmed_bookings,
+                    0
+                ),
+                "rac_available": max(
+                    availability.rac_limit - rac_bookings,
+                    0
+                ),
+                "waiting_list_available": max(
+                    availability.waiting_list_limit
+                    - waiting_list_bookings,
+                    0
+                ),
+            }
+        )
+
+    return class_options
+
+
 def get_reservation_allocation(
     schedule,
     coach_class,
@@ -86,11 +146,24 @@ def search_trains(request):
         travel_date = request.GET.get("journey_date")
 
         if source and destination and travel_date:
-            schedules = TrainSchedule.objects.filter(
-                source_id=source,
-                destination_id=destination,
-                departure_date=travel_date
+            schedules = list(
+                TrainSchedule.objects
+                .select_related(
+                    "train",
+                    "source",
+                    "destination"
+                )
+                .filter(
+                    source_id=source,
+                    destination_id=destination,
+                    departure_date=travel_date
+                )
             )
+
+            for schedule in schedules:
+                schedule.class_options = (
+                    get_class_availability_summary(schedule)
+                )
 
     return render(
         request,
