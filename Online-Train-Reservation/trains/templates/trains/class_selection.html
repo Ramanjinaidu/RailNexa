@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block title %}Complete Booking | RailNexa{% endblock %}
+
+{% block content %}
+<section class="booking-page">
+
+    <p class="details-label">COMPLETE YOUR BOOKING</p>
+
+    <h1>Passenger Details</h1>
+
+    <p>
+        Review your journey, enter passenger details, and choose a berth preference.
+    </p>
+
+    {% if error %}
+        <p style="color: #d64545; font-weight: bold;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    {% if availability and availability.booking_open %}
+
+        <hr>
+
+        <h2>Journey Summary</h2>
+
+        <p>
+            <strong>Train:</strong>
+            {{ schedule.train.name }}
+            ({{ schedule.train.train_number }})
+        </p>
+
+        <p>
+            <strong>Route:</strong>
+            {{ schedule.source.name }}
+            ({{ schedule.source.code }})
+            →
+            {{ schedule.destination.name }}
+            ({{ schedule.destination.code }})
+        </p>
+
+        <p>
+            <strong>Journey Date:</strong>
+            {{ schedule.departure_date }}
+        </p>
+
+        <p>
+            <strong>Departure:</strong>
+            {{ schedule.departure_time }}
+        </p>
+
+        <p>
+            <strong>Travel Class:</strong>
+            {{ coach_class.name }}
+            ({{ coach_class.code }})
+        </p>
+
+        <p>
+            <strong>Base Fare:</strong>
+            ₹{{ availability.base_fare }}
+        </p>
+
+        <p>
+            <strong>Quota:</strong>
+            General
+        </p>
+
+        <hr>
+
+        <h2>Passenger 1</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="passenger-name">Passenger Name</label>
+
+                <input
+                    type="text"
+                    id="passenger-name"
+                    name="passenger_name"
+                    maxlength="15"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passenger-age">Age</label>
+
+                <input
+                    type="number"
+                    id="passenger-age"
+                    name="passenger_age"
+                    min="1"
+                    max="120"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="passenger-gender">Gender</label>
+
+                <select
+                    id="passenger-gender"
+                    name="passenger_gender"
+                    required
+                >
+                    <option value="">Select gender</option>
+                    <option value="M">Male</option>
+                    <option value="F">Female</option>
+                    <option value="O">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="berth-preference">Berth Preference</label>
+
+                <select
+                    id="berth-preference"
+                    name="berth_preference"
+                    required
+                >
+                    <option value="NP">No Preference</option>
+                    <option value="LB">Lower</option>
+                    <option value="MB">Middle</option>
+                    <option value="UB">Upper</option>
+                    <option value="SL">Side Lower</option>
+                    <option value="SU">Side Upper</option>
+                </select>
+            </div>
+
+            <p>
+                <strong>Important:</strong>
+                Berth preference is a request only. Final berth allocation
+                depends on availability. If a confirmed berth is unavailable,
+                RailNexa may assign RAC or Waiting List status.
+            </p>
+
+            <p>
+                This phase supports one passenger per booking.
+                We will add up to six passengers in one PNR next.
+            </p>
+
+            <button type="submit">
+                Confirm Simulated Booking
+            </button>
+        </form>
+
+    {% else %}
+
+        <p>
+            Booking is unavailable for this class.
+            Please select another class or train.
+        </p>
+
+        <a href="{% url 'train_details' schedule.id %}">
+            Back to Train Details
+        </a>
+
+    {% endif %}
+
+</section>
+{% endblock %}

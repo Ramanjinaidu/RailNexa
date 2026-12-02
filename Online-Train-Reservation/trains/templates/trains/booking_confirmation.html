@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}Booking Confirmed | RailNexa{% endblock %}
+
+{% block content %}
+<section class="booking-confirmation">
+
+    <p class="details-label">BOOKING CONFIRMED</p>
+
+    <h1>Your RailNexa Ticket</h1>
+
+    <p>
+        Your simulated booking was completed successfully.
+    </p>
+
+    <hr>
+
+    <h2>Booking Reference</h2>
+
+    <p>
+        <strong>RailNexa PNR:</strong>
+        {{ booking.booking_reference }}
+    </p>
+
+    <p>
+        <strong>Booking Status:</strong>
+        {{ booking.get_booking_status_display }}
+    </p>
+
+    <p>
+        <strong>Payment Status:</strong>
+        {{ booking.get_payment_status_display }}
+    </p>
+
+    <p>
+        <strong>Total Fare:</strong>
+        ₹{{ booking.total_fare }}
+    </p>
+
+    <hr>
+
+    <h2>Journey Details</h2>
+
+    <p>
+        <strong>Train:</strong>
+        {{ booking.schedule.train.name }}
+        ({{ booking.schedule.train.train_number }})
+    </p>
+
+    <p>
+        <strong>Route:</strong>
+        {{ booking.schedule.source.name }}
+        ({{ booking.schedule.source.code }})
+        →
+        {{ booking.schedule.destination.name }}
+        ({{ booking.schedule.destination.code }})
+    </p>
+
+    <p>
+        <strong>Journey Date:</strong>
+        {{ booking.schedule.departure_date }}
+    </p>
+
+    <p>
+        <strong>Departure Time:</strong>
+        {{ booking.schedule.departure_time }}
+    </p>
+
+    <p>
+        <strong>Travel Class:</strong>
+        {{ reservation.coach_class.name }}
+        ({{ reservation.coach_class.code }})
+    </p>
+
+    <hr>
+
+    <h2>Passenger Details</h2>
+
+    <p>
+        <strong>Name:</strong>
+        {{ reservation.passenger.name }}
+    </p>
+
+    <p>
+        <strong>Age:</strong>
+        {{ reservation.passenger.age }}
+    </p>
+
+    <p>
+        <strong>Gender:</strong>
+        {{ reservation.passenger.get_gender_display }}
+    </p>
+
+    <p>
+        <strong>Berth Preference:</strong>
+        {{ reservation.passenger.get_berth_preference_display }}
+    </p>
+
+    <p>
+        <strong>Reservation Status:</strong>
+        {{ reservation.get_status_display }}
+    </p>
+
+    {% if reservation.status == "CNF" %}
+
+        <p>
+            <strong>Coach:</strong>
+            {{ reservation.coach.coach_number }}
+        </p>
+
+        <p>
+            <strong>Berth:</strong>
+            {{ reservation.berth.berth_number }}
+            ({{ reservation.berth.get_berth_type_display }})
+        </p>
+
+    {% else %}
+
+        <p>
+            Coach and berth details will be assigned according
+            to the final reservation status.
+        </p>
+
+    {% endif %}
+
+    <hr>
+
+    <p>
+        This is an educational RailNexa booking simulation.
+        It is not an official Indian Railways ticket.
+    </p>
+
+    <a href="{% url 'search_trains' %}">
+        Search Another Train
+    </a>
+
+</section>
+{% endblock %}

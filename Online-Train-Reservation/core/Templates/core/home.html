@@ -1,0 +1,187 @@
+
+{% extends "base.html" %}
+
+{% block title %}RailNexa | Smarter Journeys, Simpler Bookings{% endblock %}
+
+{% block meta_description %}
+RailNexa helps you search trains, select seats, and manage journeys with confidence.
+{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+{% block header_class %}site-header--overlay{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero__content">
+        <p class="hero__eyebrow">
+            SMARTER RAIL JOURNEYS
+        </p>
+
+        <h1>
+            Every journey<br>
+            begins with <span>RailNexa.</span>
+        </h1>
+
+        <p class="hero__description">
+            Discover your route, find the right train, and plan
+            your next journey with a simpler booking experience.
+        </p>
+
+        <a class="button button--primary"
+           href="{% url 'search_trains' %}">
+            Explore Trains
+            <span aria-hidden="true">→</span>
+        </a>
+
+        <div class="hero__highlights">
+            <div class="hero__highlight">
+                <span class="hero__highlight-icon">✓</span>
+                <span>Easy train search</span>
+            </div>
+
+            <div class="hero__highlight">
+                <span class="hero__highlight-icon">✓</span>
+                <span>Convenient seat selection</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRAIN SEARCH PANEL -->
+    <div class="hero__search">
+        <div class="hero__search-heading">
+            <p>PLAN YOUR JOURNEY</p>
+            <h2>Where would you like to go?</h2>
+            <span>Find a train for your next trip.</span>
+        </div>
+
+        <form class="hero-search-form"
+              action="{% url 'search_trains' %}"
+              method="get">
+
+            <div class="form-group">
+                <label for="hero-from-station">From</label>
+
+                <select id="hero-from-station"
+                        name="from_station"
+                        required>
+                    <option value="" selected disabled>
+                        Select departure station
+                    </option>
+
+                    {% for station in stations %}
+                        <option value="{{ station.id }}">
+                            {{ station.name }} — {{ station.city }} ({{ station.code }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hero-to-station">To</label>
+
+                <select id="hero-to-station"
+                        name="to_station"
+                        required>
+                    <option value="" selected disabled>
+                        Select arrival station
+                    </option>
+
+                    {% for station in stations %}
+                        <option value="{{ station.id }}">
+                            {{ station.name }} — {{ station.city }} ({{ station.code }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="hero-journey-date">Journey date</label>
+
+                <input type="date"
+                       id="hero-journey-date"
+                       name="journey_date"
+                       required>
+            </div>
+
+            <button type="submit">
+                Search Trains <span aria-hidden="true">→</span>
+            </button>
+        </form>
+
+        <p class="hero__search-note">
+            Choose your stations and travel date to get started.
+        </p>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="home-features">
+    <div class="home-section-heading">
+        <p class="home-section-eyebrow">THE RAILNEXA EXPERIENCE</p>
+
+        <h2>A better way to plan your journey.</h2>
+
+        <p>
+            Everything you need to get from your starting point
+            to your destination, in one place.
+        </p>
+    </div>
+
+    <div class="home-features__grid">
+        <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">↗</div>
+
+            <h3>Find your train</h3>
+
+            <p>
+                Search available trains by departure station,
+                destination, and journey date.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">▦</div>
+
+            <h3>Choose your seat</h3>
+
+            <p>
+                Explore the available seating options and select
+                a berth that suits your journey.
+            </p>
+        </article>
+
+        <article class="feature-card">
+            <div class="feature-card__icon" aria-hidden="true">◎</div>
+
+            <h3>Manage your journey</h3>
+
+            <p>
+                Keep your booking experience organised as you
+                move through the reservation process.
+            </p>
+        </article>
+    </div>
+</section>
+
+<!-- CLOSING CALL TO ACTION -->
+<section class="home-cta">
+    <div>
+        <p class="home-section-eyebrow">YOUR NEXT JOURNEY AWAITS</p>
+
+        <h2>Ready to get moving?</h2>
+
+        <p>
+            Start by finding the right train for your destination.
+        </p>
+    </div>
+
+    <a class="button button--primary"
+       href="{% url 'search_trains' %}">
+        Search Trains <span aria-hidden="true">→</span>
+    </a>
+</section>
+
+{% endblock %}
+```

@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+        name="description"
+        content="{% block meta_description %}RailNexa — smarter journeys, simpler bookings.{% endblock %}"
+    >
+    <title>{% block title %}RailNexa{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    <header class="site-header {% block header_class %}{% endblock %}">
+        <div class="site-header__inner">
+            <a class="brand" href="{% url 'home' %}">RailNexa</a>
+
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="site-nav__link" href="{% url 'home' %}">Home</a>
+                <a class="site-nav__link" href="{% url 'search_trains' %}">Search Trains</a>
+                <a class="site-nav__link" href="#">My Bookings</a>
+                <a class="site-nav__link" href="#">Login</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <p>© 2026 RailNexa. All rights reserved.</p>
+            <p class="site-footer__tagline">Smarter journeys. Simpler bookings.</p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Passenger Details | RailNexa{% endblock %}
+
+{% block content %}
+
+
+<section>
+
+    <h1>Passenger Details</h1>
+
+    <h2>{{ schedule.train.name }}</h2>
+
+    <p>
+        Train No: {{ schedule.train.train_number }}
+    </p>
+
+    <hr>
+
+    <p>
+        <strong>Journey:</strong>
+        {{ schedule.source.code }}
+        →
+        {{ schedule.destination.code }}
+    </p>
+
+    <p>
+        <strong>Travel Date:</strong>
+        {{ schedule.departure_date }}
+    </p>
+
+    <hr>
+
+    <h2>Selected Seat</h2>
+
+    <p>
+        <strong>Class:</strong>
+        {{ coach_class.name }}
+    </p>
+
+    <p>
+        <strong>Coach:</strong>
+        {{ coach.coach_number }}
+    </p>
+
+    <p>
+        <strong>Berth:</strong>
+        {{ berth.berth_number }}
+    </p>
+
+    <p>
+        <strong>Berth Type:</strong>
+        {{ berth.get_berth_type_display }}
+    </p>
+
+    <hr>
+
+    <h2>Enter Passenger Details</h2>
+
+    {% if error %}
+        <p style="color: red;">
+            {{ error }}
+        </p>
+    {% endif %}
+    
+
+    <form method="post">
+
+        {% csrf_token %}
+
+        <div>
+            <label for="passenger-name">Passenger Name</label>
+            <input
+                type="text"
+                id="passenger-name"
+                name="passenger_name"
+                required
+            >
+        </div>
+
+        <br>
+
+        <div>
+            <label for="passenger-age">Age</label>
+            <input
+                type="number"
+                id="passenger-age"
+                name="passenger_age"
+                min="1"
+                max="120"
+                required
+            >
+        </div>
+
+        <br>
+
+        <div>
+            <label for="passenger-gender">Gender</label>
+
+            <select
+                id="passenger-gender"
+                name="passenger_gender"
+                required
+            >
+                <option value="">Select gender</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="O">Other</option>
+            </select>
+        </div>
+
+        <br>
+
+        <button type="submit">
+            Continue
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

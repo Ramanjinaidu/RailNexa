@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Search Trains | RailNexa{% endblock %}
+
+{% block content %}
+<section class="search-section">
+    <h1>Find Your Train</h1>
+    <p>Enter your journey details to find available trains.</p>
+
+    <form class="search-form" method="get">
+
+        <div class="form-group">
+            <label for="from-station">From</label>
+
+            <select id="from-station" name="from_station" required>
+                <option value="">Select departure station</option>
+
+                {% for station in stations %}
+                    <option value="{{ station.id }}">
+                        {{ station.name }} ({{ station.code }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="to-station">To</label>
+
+            <select id="to-station" name="to_station" required>
+                <option value="">Select arrival station</option>
+
+                {% for station in stations %}
+                    <option value="{{ station.id }}">
+                        {{ station.name }} ({{ station.code }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="journey-date">Journey Date</label>
+
+            <input
+                type="date"
+                id="journey-date"
+                name="journey_date"
+                required
+            >
+        </div>
+
+        <button type="submit">Search Trains</button>
+
+    </form>
+
+
+    {% if schedules %}
+
+        <section class="results-section">
+
+            <h2>Available Trains</h2>
+
+            {% for schedule in schedules %}
+
+                <div class="train-card">
+
+                    <div class="train-header">
+
+                        <div>
+                            <h3>{{ schedule.train.name }}</h3>
+
+                            <span>
+                                Train No: {{ schedule.train.train_number }}
+                            </span>
+                        </div>
+
+                        <span class="train-type">
+                            {{ schedule.train.train_type }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="journey-details">
+
+                        <div class="station">
+
+                            <h4>{{ schedule.source.code }}</h4>
+
+                            <p>
+                                {{ schedule.source.name }}
+                            </p>
+
+                            <strong>
+                                {{ schedule.departure_time }}
+                            </strong>
+
+                            <small>
+                                {{ schedule.departure_date }}
+                            </small>
+
+                        </div>
+
+
+                        <div class="journey-arrow">
+                            →
+                        </div>
+
+
+                        <div class="station">
+
+                            <h4>{{ schedule.destination.code }}</h4>
+
+                            <p>
+                                {{ schedule.destination.name }}
+                            </p>
+
+                            <strong>
+                                {{ schedule.arrival_time }}
+                            </strong>
+
+                            <small>
+                                {{ schedule.arrival_date }}
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="train-actions">
+                        <a href="{% url 'train_details' schedule.id %}">
+                            View Details
+                        </a>
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+    {% elif request.GET.from_station %}
+
+        <p>No trains found for the selected route and date.</p>
+
+    {% endif %}
+
+</section>
+{% endblock %}

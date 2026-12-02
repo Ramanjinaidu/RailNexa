@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Select Coach | RailNexa{% endblock %}
+
+{% block content %}
+
+<section>
+
+    <h1>Select Coach</h1>
+
+    <h2>{{ schedule.train.name }}</h2>
+
+    <p>
+        Train No: {{ schedule.train.train_number }}
+    </p>
+
+    <hr>
+
+    <p>
+        <strong>Journey:</strong>
+        {{ schedule.source.code }}
+        →
+        {{ schedule.destination.code }}
+    </p>
+
+    <p>
+        <strong>Travel Date:</strong>
+        {{ schedule.departure_date }}
+    </p>
+
+    <hr>
+
+    <h2>{{ coach_class.name }}</h2>
+
+    <p>
+        Class Code: {{ coach_class.code }}
+    </p>
+
+    <h3>Available Coaches</h3>
+
+    {% for coach in coaches %}
+
+        <div>
+            <h3>{{ coach.coach_number }}</h3>
+
+            <p>
+                {{ coach.coach_class.name }}
+            </p>
+
+            <a href="{% url 'berth_selection' schedule.id coach_class.id coach.id %}">
+                Select
+            </a>
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No coaches are currently available for this class.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

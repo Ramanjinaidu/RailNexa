@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}{{ schedule.train.name }} | RailNexa{% endblock %}
+
+{% block content %}
+
+<section class="train-details-page">
+
+    <div class="details-header">
+
+        <div>
+            <span class="details-label">TRAIN DETAILS</span>
+            <h1>{{ schedule.train.name }}</h1>
+            <p>Train No. {{ schedule.train.train_number }}</p>
+        </div>
+
+        <span class="details-badge">
+            {{ schedule.train.train_type }}
+        </span>
+
+    </div>
+
+
+    <div class="journey-card">
+
+        <div class="journey-point">
+
+            <span class="station-code">
+                {{ schedule.source.code }}
+            </span>
+
+            <h2>{{ schedule.departure_time }}</h2>
+
+            <p>{{ schedule.departure_date }}</p>
+
+            <span class="station-name">
+                {{ schedule.source.name }}
+            </span>
+
+        </div>
+
+
+        <div class="journey-line">
+
+            <span class="line-dot"></span>
+
+            <span class="line"></span>
+
+            <span class="journey-icon">🚆</span>
+
+            <span class="line"></span>
+
+            <span class="line-dot"></span>
+
+        </div>
+
+
+        <div class="journey-point">
+
+            <span class="station-code">
+                {{ schedule.destination.code }}
+            </span>
+
+            <h2>{{ schedule.arrival_time }}</h2>
+
+            <p>{{ schedule.arrival_date }}</p>
+
+            <span class="station-name">
+                {{ schedule.destination.name }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="journey-summary">
+
+        <div>
+            <span>FROM</span>
+            <strong>{{ schedule.source.code }}</strong>
+        </div>
+
+        <div>
+            <span>TO</span>
+            <strong>{{ schedule.destination.code }}</strong>
+        </div>
+
+        <div>
+            <span>TRAIN TYPE</span>
+            <strong>{{ schedule.train.train_type }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="class-section">
+
+    <h2>Available Classes</h2>
+
+    <p>Select a travel class for your journey.</p>
+
+    <div class="class-list">
+
+        {% for coach_class in coach_classes %}
+
+            <div class="class-card">
+
+                <div>
+                    <span class="class-code">
+                        {{ coach_class.coach_class__code }}
+                    </span>
+
+                    <h3>
+                        {{ coach_class.coach_class__name }}
+                    </h3>
+
+                    <p>
+                        {{ coach_class.coach_class__description }}
+                    </p>
+                </div>
+
+                <a href="{% url 'class_selection' schedule.id coach_class.coach_class__id %}">
+    Select
+</a>
+
+            </div>
+
+        {% empty %}
+
+            <p>No classes are currently available for this train.</p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</section>
+
+{% endblock %}
