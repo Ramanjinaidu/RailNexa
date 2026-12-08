@@ -319,6 +319,7 @@ class Passenger(models.Model):
     def __str__(self):
         return f"{self.name} - {self.age}"
 
+
 class Reservation(models.Model):
     STATUS_CHOICES = [
         ("CNF", "Confirmed"),
@@ -346,6 +347,7 @@ class Reservation(models.Model):
         on_delete=models.CASCADE,
         related_name="reservations"
     )
+
     coach_class = models.ForeignKey(
         CoachClass,
         on_delete=models.PROTECT,
@@ -376,17 +378,48 @@ class Reservation(models.Model):
         default="CNF"
     )
 
-    class Meta:
-        constraints = [
-            models.UniqueConstraint(
-                fields=["schedule", "berth"],
-                name="unique_berth_per_schedule"
-            )
-        ]
-
     def __str__(self):
         return (
             f"{self.passenger.name} - "
             f"{self.schedule.train.train_number} - "
             f"{self.get_status_display()}"
+        )
+
+class BerthAllocation(models.Model):
+
+    schedule = models.ForeignKey(
+        TrainSchedule,
+        on_delete=models.CASCADE,
+        related_name="berth_allocations"
+    )
+
+    berth = models.ForeignKey(
+        Berth,
+        on_delete=models.PROTECT,
+        related_name="allocations"
+    )
+
+    reservation = models.OneToOneField(
+        Reservation,
+        on_delete=models.CASCADE,
+        related_name="allocation"
+    )
+
+    allocated_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["schedule", "berth"],
+                name="unique_schedule_berth_allocation"
+            )
+        ]
+
+    def __str__(self):
+        return (
+            f"{self.schedule} - "
+            f"{self.berth} - "
+            f"{self.reservation.passenger.name}"
         )
